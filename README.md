@@ -66,7 +66,7 @@ The `cisco` user cannot log in with a password on the other VMs.
 Simulator details:
 - **Terminal:** a shell on `node-1` with `kubectl`, completion and the `k` alias. From there you run `ssh <node>` when a question asks for it, just like in the exam.
 - **One-click copy:** click any highlighted `code` text (including the context and host boxes) to copy it, ready to paste in the terminal.
-- **Docs:** the official Kubernetes documentation. If your browser won't show it inside the page, open it in another tab.
+- **Docs:** the official Kubernetes documentation, embedded so the search works in the same pane without leaving the simulator. Use **⌂ Docs home** to go back to the start, or **↗ Open in new tab** to open it in a separate tab.
 - **Solution:** hidden; it only shows if you click *Show solution*.
 - **Notes:** saved in your browser, per question.
 - **Flag:** marks questions to come back to later.
@@ -77,10 +77,22 @@ Simulator details:
 
 1. Check **Lab status**: everything green.
 2. Open the **Simulator**. The clock starts at 2:00:00.
-3. For each question, **switch to the context** shown in the blue box first:
-   ```bash
-   kubectl config use-context k8s
-   ```
+3. Every question starts with one or two blue boxes that tell you **where** to work. Click the command in each box to copy it, then paste it in the terminal:
+   - **Set configuration context:** the cluster the question runs on, e.g. `kubectl config use-context k8s`.
+   - **You must connect to the correct host:** the node you must log in to, e.g. `ssh cka000051` or `ssh wk8s-master-0`. You log in as `kubestronaut` with no password; use `sudo -i` if you need root.
+
+   | Questions | Box |
+   |---|---|
+   | Most questions (cluster A) | `kubectl config use-context k8s` |
+   | Cluster B (etcd, upgrade, NotReady nodes, static pods) | `use-context wk8s` / `mk8s` / `bk8s`, plus the node to `ssh` into |
+   | Q19, Q50 (drain) | `use-context ek8s` |
+   | Q53, Q60 | `use-context hk8s` |
+   | Q61 | `use-context ok8s` |
+   | Q18, Q52 (etcd snapshot) | `use-context wk8s` and `ssh wk8s-master-0` |
+   | Q22 (kubeadm) | `ssh ik8s-master-0` and `ssh ik8s-node-0` |
+   | Q69–Q83 | `ssh cka0000xx` (each alias points to the right VM) |
+
+   When you finish a task on another node, type `exit` to return to `node-1` before the next question.
 4. Solve it in the terminal. When you finish one, use **Check this question** or the **Answer sheet**.
 5. At the end, **Check all** gives you the overall result.
 
