@@ -66,7 +66,7 @@ The `cisco` user cannot log in with a password on the other VMs.
 Simulator details:
 - **Terminal:** a shell on `node-1` with `kubectl`, completion and the `k` alias. From there you run `ssh <node>` when a question asks for it, just like in the exam.
 - **One-click copy:** click any highlighted `code` text (including the context and host boxes) to copy it, ready to paste in the terminal.
-- **Docs:** the official Kubernetes documentation, embedded so the search works in the same pane without leaving the simulator. Use **⌂ Docs home** to go back to the start, or **↗ Open in new tab** to open it in a separate tab.
+- **Docs:** the official Kubernetes documentation, embedded in the pane. Use the **Search the Kubernetes docs** box in the Docs toolbar: results open inside the same pane (typos are tolerated). The site's own search box cannot open results inside the simulator, so use the toolbar one. **⌂ Docs home** goes back to the start and **↗ Open in new tab** opens the docs in a separate tab.
 - **Solution:** hidden; it only shows if you click *Show solution*.
 - **Notes:** saved in your browser, per question.
 - **Flag:** marks questions to come back to later.
