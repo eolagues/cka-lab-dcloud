@@ -1,154 +1,154 @@
-# Lab de práctica CKA en Cisco dCloud
+# CKA Practice Lab on Cisco dCloud
 
-Laboratorio para practicar el examen **CKA (Certified Kubernetes Administrator)** con un simulador web que se parece al examen real. Todo se usa desde el navegador: la pregunta a la izquierda y una terminal de `node-1` a la derecha. No hace falta entrar a los nodos ni a Ansible.
+A lab for practicing the **CKA (Certified Kubernetes Administrator)** exam, with a web simulator that looks like the real exam. Everything happens in the browser: the question on the left and a `node-1` terminal on the right. You never need to log in to the nodes or to Ansible.
 
-> **Versión de Kubernetes:** v1.37.4 (el cluster B arranca en v1.37.3 a propósito, para la pregunta de upgrade).
-
----
-
-## Índice
-
-1. [Cómo entrar](#1-cómo-entrar)
-2. [Las tres páginas del portal](#2-las-tres-páginas-del-portal)
-3. [Cómo hacer un simulacro](#3-cómo-hacer-un-simulacro)
-4. [Qué hay en el lab](#4-qué-hay-en-el-lab)
-5. [Qué NO hay en el lab](#5-qué-no-hay-en-el-lab)
-6. [Topología](#6-topología)
-7. [Para el administrador del lab](#7-para-el-administrador-del-lab)
-8. [Problemas comunes](#8-problemas-comunes)
+> **Kubernetes version:** v1.37.4 (cluster B starts on v1.37.3 on purpose, for the upgrade question).
 
 ---
 
-## 1. Cómo entrar
+## Contents
 
-### Requisitos
-- Acceso a la sesión de dCloud del lab (te la comparte el administrador).
-- **Cisco Secure Client** (AnyConnect) instalado en tu computadora.
-- Un navegador moderno (Chrome, Edge, Firefox o Safari).
+1. [How to get in](#1-how-to-get-in)
+2. [The three portal pages](#2-the-three-portal-pages)
+3. [How to run a mock exam](#3-how-to-run-a-mock-exam)
+4. [What the lab includes](#4-what-the-lab-includes)
+5. [What the lab does NOT include](#5-what-the-lab-does-not-include)
+6. [Topology](#6-topology)
+7. [For the lab administrator](#7-for-the-lab-administrator)
+8. [Troubleshooting](#8-troubleshooting)
 
-### Pasos
-1. En la sesión de dCloud, abre **Details → VPN Connection** (o el nodo *Cisco Secure Client* del diagrama) y copia el host, usuario y contraseña de la VPN de **esa sesión**.
-2. Conéctate con Cisco Secure Client usando esos datos.
-3. Abre en el navegador cualquiera de las dos:
+---
+
+## 1. How to get in
+
+### Requirements
+- Access to the lab's dCloud session (the administrator shares it with you).
+- **Cisco Secure Client** (AnyConnect) installed on your computer.
+- A modern browser (Chrome, Edge, Firefox or Safari).
+
+### Steps
+1. In the dCloud session, open **Details → VPN Connection** (or the *Cisco Secure Client* node in the diagram) and copy the VPN host, username and password for **that session**.
+2. Connect with Cisco Secure Client using those details.
+3. Open either URL in your browser:
 
    ```
-   https://198.18.130.10      (recomendada, cifrada)
-   http://198.18.130.10       (también funciona)
+   https://198.18.130.10      (recommended, encrypted)
+   http://198.18.130.10       (also works)
    ```
 
-   El certificado HTTPS es **autofirmado** (la IP es interna del lab), así que la primera vez el navegador muestra una advertencia. Es esperado: elige *Avanzado → Continuar a 198.18.130.10*. El tráfico ya va cifrado además por la VPN.
+   The HTTPS certificate is **self-signed** (the IP is internal to the lab), so the first time the browser shows a warning. That is expected: choose *Advanced → Proceed to 198.18.130.10*. Traffic is also encrypted by the VPN.
 
-4. Antes de empezar, entra a **Estado del lab** y confirma que todo salga en verde.
+4. Before you start, open **Lab status** and confirm everything is green.
 
-> Las credenciales de la VPN cambian en cada sesión de dCloud. Nunca las subas a GitHub.
+> The VPN credentials change with every dCloud session. Never upload them to GitHub.
 
-### ¿Y por SSH?
-No es necesario para practicar: la pestaña **Terminal** del simulador ya es una consola de `node-1`. Si el administrador te dio acceso, también puedes entrar con `ssh <usuario>@198.18.130.10` mientras estás en la VPN.
+### What about SSH?
+You don't need it to practice: the simulator's **Terminal** tab is already a `node-1` shell. If the administrator gave you access, you can also use `ssh <user>@198.18.130.10` while on the VPN.
 
 ---
 
-## 2. Las tres páginas del portal
+## 2. The three portal pages
 
-| Página | URL | Para qué sirve |
+| Page | URL | What it does |
 |---|---|---|
-| **Simulador** | `https://198.18.130.10/` | La pregunta a la izquierda y, a la derecha, las pestañas **Terminal**, **Docs**, **Solución** y **Notas**. Arriba: tiempo restante (2 h, se puede pausar), **Flag** y navegación entre preguntas. |
-| **Hoja de respuestas** | `https://198.18.130.10/hoja.html` | Un círculo por pregunta con el avance (tareas completas / totales). **Verificar todas** revisa en el lab lo que ya resolviste. |
-| **Estado del lab** | `https://198.18.130.10/estado.html` | Comprueba que las 11 VMs respondan y que cada entorno esté como al inicio del examen. |
+| **Simulator** | `https://198.18.130.10/` | The question on the left; on the right, the **Terminal**, **Docs**, **Solution** and **Notes** tabs. At the top: time remaining (2 h, can be paused), **Flag** and question navigation. |
+| **Answer sheet** | `https://198.18.130.10/hoja.html` | One ring per question showing progress (tasks done / total). **Check all** verifies in the lab what you have already solved. |
+| **Lab status** | `https://198.18.130.10/estado.html` | Checks that the 11 VMs respond and that every environment is in its exam starting state. |
 
-Detalles del simulador:
-- **Terminal:** shell en `node-1` con `kubectl`, autocompletado y el alias `k`. Desde ahí haces `ssh <nodo>` cuando la pregunta lo pide, igual que en el examen.
-- **Docs:** documentación oficial de Kubernetes. Si tu navegador no la deja mostrar dentro de la página, ábrela en otra pestaña.
-- **Solución:** está oculta; se muestra solo si das clic en *Mostrar solución*.
-- **Notas:** se guardan en tu navegador, por pregunta.
-- **Flag:** marca preguntas para regresar después.
+Simulator details:
+- **Terminal:** a shell on `node-1` with `kubectl`, completion and the `k` alias. From there you run `ssh <node>` when a question asks for it, just like in the exam.
+- **Docs:** the official Kubernetes documentation. If your browser won't show it inside the page, open it in another tab.
+- **Solution:** hidden; it only shows if you click *Show solution*.
+- **Notes:** saved in your browser, per question.
+- **Flag:** marks questions to come back to later.
 
 ---
 
-## 3. Cómo hacer un simulacro
+## 3. How to run a mock exam
 
-1. Revisa **Estado del lab**: todo en verde.
-2. Abre el **Simulador**. El reloj arranca en 2:00:00.
-3. En cada pregunta, **cambia primero al contexto** que indica el recuadro azul:
+1. Check **Lab status**: everything green.
+2. Open the **Simulator**. The clock starts at 2:00:00.
+3. For each question, **switch to the context** shown in the blue box first:
    ```bash
    kubectl config use-context k8s
    ```
-4. Resuelve en la terminal. Cuando termines una, usa **Verificar esta pregunta** o la **Hoja de respuestas**.
-5. Al final, **Verificar todas** te da el resultado general.
+4. Solve it in the terminal. When you finish one, use **Check this question** or the **Answer sheet**.
+5. At the end, **Check all** gives you the overall result.
 
-> Algunas preguntas (Q20, Q23 y Q65) rompen algo del cluster B **en el momento en que las abres**, porque si la falla estuviera puesta desde el inicio afectaría a las demás preguntas. El simulador te avisa cuando la prepara.
+> Some questions (Q20, Q23 and Q65) break something in cluster B **when you open them**, because if the failure were there from the start it would affect the other questions. The simulator tells you when it prepares it.
 
 ---
 
-## 4. Qué hay en el lab
+## 4. What the lab includes
 
-### Contextos de kubeconfig (en `node-1`)
+### kubeconfig contexts (on `node-1`)
 
-| Contexto | Cluster |
+| Context | Cluster |
 |---|---|
 | `k8s`, `ek8s`, `hk8s`, `ok8s` | Cluster A |
 | `wk8s`, `mk8s`, `bk8s` | Cluster B |
 
-### Entornos
+### Environments
 
-| Entorno | VMs | Para qué preguntas | Cómo arranca |
+| Environment | VMs | Questions | Starting state |
 |---|---|---|---|
-| **A** – cluster principal | `k8s-master-0`, `k8s-node-0`, `k8s-node-1` | La mayoría (unas 71) | Funcionando, con complementos y los objetos de cada pregunta |
-| **B** – administración | `wk8s-master-0`, `wk8s-node-0`, `wk8s-node-1` | etcd backup/restore, upgrade, nodos NotReady, PV de mariadb | Funcionando en v1.37.3 |
-| **C** – sin cluster | `ik8s-master-0`, `ik8s-node-0` | `kubeadm init/join`, cri-dockerd | Sin cluster; con kubeadm, Docker y `/etc/kubeadm.conf` |
-| **D** – migración | `mig8s-master-0` (alias `cka000059`) | Q81 | El apiserver apunta a un etcd externo que no existe |
-| **E** – sin CNI | `cni8s-master-0` (alias `cka000054`) | Q74 | Cluster de un nodo `NotReady` por falta de CNI |
+| **A** – main cluster | `k8s-master-0`, `k8s-node-0`, `k8s-node-1` | Most of them (about 71) | Running, with add-ons and the objects each question needs |
+| **B** – administration | `wk8s-master-0`, `wk8s-node-0`, `wk8s-node-1` | etcd backup/restore, upgrade, NotReady nodes, mariadb PV | Running on v1.37.3 |
+| **C** – no cluster | `ik8s-master-0`, `ik8s-node-0` | `kubeadm init/join`, cri-dockerd | No cluster; kubeadm, Docker and `/etc/kubeadm.conf` installed |
+| **D** – migration | `mig8s-master-0` (alias `cka000059`) | Q81 | The apiserver points to an external etcd that does not exist |
+| **E** – no CNI | `cni8s-master-0` (alias `cka000054`) | Q74 | Single-node cluster, `NotReady` because it has no CNI |
 
-### Complementos del cluster A
-- **Calico** como CNI (soporta NetworkPolicy).
-- **metrics-server** (`kubectl top` funciona).
-- **ingress-nginx** escuchando en los puertos 80/443 de los workers (clase por defecto).
+### Cluster A add-ons
+- **Calico** as the CNI (supports NetworkPolicy).
+- **metrics-server** (`kubectl top` works).
+- **ingress-nginx** listening on ports 80/443 of the workers (default class).
 - **cert-manager**.
-- **CSI hostpath** con la StorageClass `csi-hostpath-sc` (permite expandir volúmenes).
-- **local-path-provisioner** instalado **sin** StorageClass (la pregunta pide crearla).
-- **CRDs de Argo CD** y **Helm** en `node-1`.
-- El worker `k8s-node-0` tiene el label `disk=ssd`.
+- **CSI hostpath** with the `csi-hostpath-sc` StorageClass (supports volume expansion).
+- **local-path-provisioner** installed **without** a StorageClass (the question asks you to create it).
+- **Argo CD CRDs**, and **Helm** on `node-1`.
+- Worker `k8s-node-0` has the `disk=ssd` label.
 
-### Archivos y objetos sembrados
-- Directorios `/opt/KU*` en `node-1` para guardar las respuestas que lo piden.
-- `~/netpol/` con varias NetworkPolicies de ejemplo (solo una es la correcta).
-- `~/mariadb-deployment.yaml` en el cluster B.
-- Certificados de etcd en `/opt/KUCM00302/` y `/opt/KUIN00601/`, y un snapshot previo en `/var/lib/backup/` (CP del cluster B).
-- El `.deb` de cri-dockerd en el home de `ik8s-master-0`.
-- Namespaces, pods, deployments, PVs y PriorityClasses que mencionan las preguntas.
+### Seeded files and objects
+- `/opt/KU*` directories on `node-1` for the answers that need them.
+- `~/netpol/` with several sample NetworkPolicies (only one is correct).
+- `~/mariadb-deployment.yaml` on cluster B.
+- etcd certificates in `/opt/KUCM00302/` and `/opt/KUIN00601/`, and a previous snapshot in `/var/lib/backup/` (cluster B control plane).
+- The cri-dockerd `.deb` in the home directory of `ik8s-master-0`.
+- The namespaces, pods, deployments, PVs and PriorityClasses the questions mention.
 
-### Nombres y alias
-Todas las VMs se resuelven por nombre desde `node-1` (`ssh k8s-node-1`, `ssh wk8s-master-0`…), y también por los alias que usan los enunciados (`cka000059`, `cka000054`, `ek8s-node-1`, `mk8s-master-0`, `bk8s-node-0`, `base`…). `example.org` y `web.k8s.local` apuntan al ingress del cluster A.
-
----
-
-## 5. Qué NO hay en el lab
-
-- **No hay respuestas aplicadas.** Todo arranca como al inicio del examen; si algo "ya está resuelto", es un error del lab: repórtalo.
-- **No es el examen oficial** ni usa preguntas oficiales de la Linux Foundation. Es material de práctica.
-- **No hay acceso a internet sin restricciones dentro del simulador:** la pestaña Docs solo muestra la documentación de Kubernetes.
-- **No hay alta disponibilidad**: cada cluster tiene un solo control plane.
-- **No hay LoadBalancer real**: los Services `LoadBalancer` se quedan en `<pending>`; usa NodePort o el ingress.
-- **No se guarda el avance entre sesiones de dCloud** salvo que el administrador guarde la sesión.
-- **La verificación automática es una ayuda**, no una calificación oficial: comprueba lo esencial de cada tarea. Las preguntas sin verificación aparecen como *Manual*.
-- **No es multiusuario**: todos los que entren comparten los mismos clusters. Una persona por sesión.
+### Names and aliases
+Every VM resolves by name from `node-1` (`ssh k8s-node-1`, `ssh wk8s-master-0`…), and also by the aliases used in the questions (`cka000059`, `cka000054`, `ek8s-node-1`, `mk8s-master-0`, `bk8s-node-0`, `base`…). `example.org` and `web.k8s.local` point to the cluster A ingress.
 
 ---
 
-## 6. Topología
+## 5. What the lab does NOT include
 
-Red `198.18.128.0/18` · gateway y DNS `198.18.128.1`.
+- **No answers are applied.** Everything starts as at the beginning of the exam; if something is "already solved", that is a lab bug: report it.
+- **It is not the official exam** and does not use official Linux Foundation questions. It is practice material.
+- **No unrestricted internet inside the simulator:** the Docs tab only shows the Kubernetes documentation.
+- **No high availability**: each cluster has a single control plane.
+- **No real LoadBalancer**: `LoadBalancer` Services stay `<pending>`; use NodePort or the ingress.
+- **Progress is not kept between dCloud sessions** unless the administrator saves the session.
+- **Automatic checks are a study aid**, not an official score: they verify the essentials of each task. Questions without checks show as *No automatic check*.
+- **It is not multi-user**: everyone who logs in shares the same clusters. One person per session.
 
-| VM | IP | vCPU / RAM | Papel |
+---
+
+## 6. Topology
+
+Network `198.18.128.0/18` · gateway and DNS `198.18.128.1`.
+
+| VM | IP | vCPU / RAM | Role |
 |---|---|---|---|
-| `node-1` | 198.18.130.10 | 4 / 8 GB | Control: portal web, terminal, kubectl, Ansible |
+| `node-1` | 198.18.130.10 | 4 / 8 GB | Control: web portal, terminal, kubectl, Ansible |
 | `k8s-master-0` | 198.18.130.11 | 2 / 4 GB | A – control plane |
 | `k8s-node-0` | 198.18.130.12 | 2 / 4 GB | A – worker (`disk=ssd`) |
 | `k8s-node-1` | 198.18.130.13 | 2 / 4 GB | A – worker |
 | `wk8s-master-0` | 198.18.130.21 | 2 / 4 GB | B – control plane |
 | `wk8s-node-0` | 198.18.130.22 | 2 / 2 GB | B – worker |
 | `wk8s-node-1` | 198.18.130.23 | 2 / 2 GB | B – worker |
-| `ik8s-master-0` | 198.18.130.31 | 2 / 3 GB | C – sin cluster |
-| `ik8s-node-0` | 198.18.130.32 | 2 / 3 GB | C – sin cluster |
+| `ik8s-master-0` | 198.18.130.31 | 2 / 3 GB | C – no cluster |
+| `ik8s-node-0` | 198.18.130.32 | 2 / 3 GB | C – no cluster |
 | `mig8s-master-0` | 198.18.130.41 | 2 / 4 GB | D – Q81 |
 | `cni8s-master-0` | 198.18.130.51 | 2 / 4 GB | E – Q74 |
 
@@ -170,35 +170,35 @@ Red `198.18.128.0/18` · gateway y DNS `198.18.128.1`.
 
 ---
 
-## 7. Para el administrador del lab
+## 7. For the lab administrator
 
-Todo se construye con Ansible desde `node-1` (`~/cka-lab/ansible`).
+Everything is built with Ansible from `node-1` (`~/cka-lab/ansible`).
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `ansible-playbook site.yml` | Base de las VMs, containerd, Kubernetes y los clusters |
-| `ansible-playbook playbooks/addons-a.yml` | Complementos del cluster A |
-| `ansible-playbook playbooks/seed.yml` | Siembra el estado inicial de las preguntas |
-| `ansible-playbook playbooks/portal.yml` | Portal web, terminal y nginx |
-| `ansible-playbook reset.yml --limit cluster_a,control` | Reinstala un entorno (`cluster_a`, `cluster_b`, `env_c`, `env_d`, `env_e`) |
-| `ansible-playbook playbooks/breaks.yml --tags q20` | Activa a mano la falla de una pregunta |
+| `ansible-playbook site.yml` | VM base setup, containerd, Kubernetes and the clusters |
+| `ansible-playbook playbooks/addons-a.yml` | Cluster A add-ons |
+| `ansible-playbook playbooks/seed.yml` | Seeds the questions' starting state |
+| `ansible-playbook playbooks/portal.yml` | Web portal, terminal and nginx |
+| `ansible-playbook reset.yml --limit cluster_a,control` | Reinstalls an environment (`cluster_a`, `cluster_b`, `env_c`, `env_d`, `env_e`) |
+| `ansible-playbook playbooks/breaks.yml --tags q20` | Injects a question's failure by hand |
 
-Recomendaciones:
-- Con todo instalado y **sin resolver nada**, guarda la sesión de dCloud (*Save*) para tener una versión limpia.
-- La plantilla de Ubuntu de dCloud trae la **misma MAC en todas las VMs**; cada VM tiene una MAC única configurada en netplan (`/etc/netplan/60-lab.yaml`). No borres ese archivo.
-- La terminal web da un shell con `sudo` en `node-1`: comparte el lab solo con gente de confianza.
-- No subas a GitHub contraseñas, la VPN de la sesión ni llaves SSH.
+Recommendations:
+- With everything installed and **nothing solved**, save the dCloud session (*Save*) so you keep a clean version.
+- The dCloud Ubuntu template gives **every VM the same MAC**; each VM has a unique MAC set in netplan (`/etc/netplan/60-lab.yaml`). Do not delete that file.
+- The web terminal gives a shell with `sudo` on `node-1`: share the lab only with people you trust.
+- Never upload passwords, the session VPN details or SSH keys to GitHub.
 
 ---
 
-## 8. Problemas comunes
+## 8. Troubleshooting
 
-| Síntoma | Qué hacer |
+| Symptom | What to do |
 |---|---|
-| No abre `https://198.18.130.10` | Revisa que la VPN esté conectada y que la sesión de dCloud esté activa. |
-| El navegador dice "La conexión no es privada" | Es el certificado autofirmado del lab: *Avanzado → Continuar*. |
-| La terminal sale en negro | Recarga la página; si sigue, avisa al administrador (servicio `ttyd`). |
-| **Estado del lab** marca algo en rojo antes de empezar | Avisa al administrador antes de practicar. |
-| Una pregunta de "estado inicial" sale en rojo después de resolverla | Es normal: esa falla ya la arreglaste. |
-| `kubectl` responde con otro cluster | Cambia al contexto que pide la pregunta (`kubectl config use-context …`). |
-| Quieres repetir una pregunta | Pide al administrador un `reset.yml` del entorno. |
+| `https://198.18.130.10` does not open | Check that the VPN is connected and the dCloud session is active. |
+| The browser says "Your connection is not private" | It is the lab's self-signed certificate: *Advanced → Proceed*. |
+| The terminal is blank | Reload the page; if it persists, tell the administrator (`ttyd` service). |
+| **Lab status** shows something red before you start | Tell the administrator before practicing. |
+| An "initial state" line turns red after you solve the question | That's expected: you fixed that failure. |
+| `kubectl` talks to the wrong cluster | Switch to the context the question asks for (`kubectl config use-context …`). |
+| You want to redo a question | Ask the administrator to run `reset.yml` for that environment. |
