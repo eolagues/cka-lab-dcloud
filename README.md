@@ -49,7 +49,7 @@ You don't need it to practice: the simulator's **Terminal** tab is already a `no
 | Where | User | How |
 |---|---|---|
 | `node-1` (base node, web terminal) | `cisco` | Already logged in through the **Terminal** tab |
-| Every other VM | `kubestronaut` | From `node-1`, just run `ssh <node>` (e.g. `ssh cka000051`): no password. `sudo -i` needs no password either. |
+| Every other VM | `kubestronaut` | From `node-1`, just run `ssh <node>` (e.g. `ssh ik8s-master-0`): no password. `sudo -i` needs no password either. |
 
 The `cisco` user cannot log in with a password on the other VMs.
 
@@ -79,7 +79,7 @@ Simulator details:
 2. Open the **Simulator**. The clock starts at 2:00:00.
 3. Every question starts with one or two blue boxes that tell you **where** to work. Click the command in each box to copy it, then paste it in the terminal:
    - **Set configuration context:** the cluster the question runs on, e.g. `kubectl config use-context k8s`.
-   - **You must connect to the correct host:** the node you must log in to, e.g. `ssh cka000051` or `ssh wk8s-master-0`. You log in as `kubestronaut` with no password; use `sudo -i` if you need root.
+   - **You must connect to the correct host:** the node you must log in to, e.g. `ssh ik8s-master-0` or `ssh wk8s-master-0`. You log in as `kubestronaut` with no password; use `sudo -i` if you need root.
 
    | Questions | Box |
    |---|---|
@@ -90,7 +90,7 @@ Simulator details:
    | Q61 | `use-context ok8s` |
    | Q18, Q52 (etcd snapshot) | `use-context wk8s` and `ssh wk8s-master-0` |
    | Q22 (kubeadm) | `ssh ik8s-master-0` and `ssh ik8s-node-0` |
-   | Q69–Q83 | `ssh cka0000xx` (each alias points to the right VM) |
+   | Q69–Q83 | `ssh` to the real node: `k8s-master-0`, `wk8s-master-0` (Q79), `ik8s-master-0` (Q71), `mig8s-master-0` (Q81) or `cni8s-master-0` (Q74) |
 
    When you finish a task on another node, type `exit` to return to `node-1` before the next question.
 4. Solve it in the terminal. When you finish one, use **Check this question** or the **Answer sheet**.
@@ -138,7 +138,7 @@ Simulator details:
 - The namespaces, pods, deployments, PVs and PriorityClasses the questions mention.
 
 ### Names and aliases
-Every VM resolves by name from `node-1` (`ssh k8s-node-1`, `ssh wk8s-master-0`…), and also by the aliases used in the questions (`cka000059`, `cka000054`, `ek8s-node-1`, `mk8s-master-0`, `bk8s-node-0`, `base`…). `example.org` and `web.k8s.local` point to the cluster A ingress.
+Every VM resolves by name from `node-1` (`ssh k8s-node-1`, `ssh wk8s-master-0`…), and also by the aliases from the original exam questions (`cka0000xx`, `ek8s-node-1`, `mk8s-master-0`, `bk8s-node-0`, `base`…). In the simulator the questions already show the real node name instead of the `cka0000xx` exam hosts. `example.org` and `web.k8s.local` point to the cluster A ingress.
 
 ---
 
