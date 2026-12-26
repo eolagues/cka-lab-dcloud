@@ -45,6 +45,14 @@ A lab for practicing the **CKA (Certified Kubernetes Administrator)** exam, with
 ### What about SSH?
 You don't need it to practice: the simulator's **Terminal** tab is already a `node-1` shell. If the administrator gave you access, you can also use `ssh <user>@198.18.130.10` while on the VPN.
 
+### Users
+| Where | User | How |
+|---|---|---|
+| `node-1` (base node, web terminal) | `cisco` | Already logged in through the **Terminal** tab |
+| Every other VM | `kubestronaut` | From `node-1`, just run `ssh <node>` (e.g. `ssh cka000051`): no password. `sudo -i` needs no password either. |
+
+The `cisco` user cannot log in with a password on the other VMs.
+
 ---
 
 ## 2. The three portal pages
@@ -57,6 +65,7 @@ You don't need it to practice: the simulator's **Terminal** tab is already a `no
 
 Simulator details:
 - **Terminal:** a shell on `node-1` with `kubectl`, completion and the `k` alias. From there you run `ssh <node>` when a question asks for it, just like in the exam.
+- **One-click copy:** the context and host boxes have a **Copy** button, and clicking any highlighted `code` text copies it, ready to paste in the terminal.
 - **Docs:** the official Kubernetes documentation. If your browser won't show it inside the page, open it in another tab.
 - **Solution:** hidden; it only shows if you click *Show solution*.
 - **Notes:** saved in your browser, per question.
